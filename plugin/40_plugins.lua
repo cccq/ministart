@@ -223,9 +223,10 @@ end)
 
 -- Easily manage LSP servers, DAP servers, linters, and formatters.
 now_if_args(function()
-  add({ 'https://github.com/mason-org/mason.nvim' })
-
-  add({ 'https://github.com/mason-org/mason-lspconfig.nvim' })
+  add({
+    'https://github.com/mason-org/mason.nvim',
+    'https://github.com/mason-org/mason-lspconfig.nvim',
+  })
 
   require('mason').setup()
 
