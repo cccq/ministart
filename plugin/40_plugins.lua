@@ -135,6 +135,19 @@ later(function()
     -- Make sure that necessary CLI tool is available
     formatters_by_ft = {
       lua = { 'stylua' },
+      css = { 'oxfmt' },
+      graphql = { 'oxfmt' },
+      html = { 'oxfmt' },
+      javascript = { 'oxfmt' },
+      javascriptreact = { 'oxfmt' },
+      json = { 'oxfmt' },
+      less = { 'oxfmt' },
+      markdown = { 'oxfmt' },
+      scss = { 'oxfmt' },
+      typescript = { 'oxfmt' },
+      typescriptreact = { 'oxfmt' },
+      vue = { 'oxfmt' },
+      yaml = { 'oxfmt' },
       sh = { 'shfmt' },
       zsh = { 'shfmt' },
     },
@@ -218,8 +231,8 @@ now_if_args(function()
 
   require('mason-lspconfig').setup({
     ensure_installed = {
-      'lua_ls',
       'jsonls',
+      'lua_ls',
       'stylua',
     },
   })
