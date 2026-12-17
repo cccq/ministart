@@ -26,8 +26,12 @@ nmap('[p', '<Cmd>exe "iput! " . v:register<CR>', 'Paste Above')
 nmap(']p', '<Cmd>exe "iput "  . v:register<CR>', 'Paste Below')
 
 -- Jump to previous/next diff change (replaces built-in `[c`/`]c` overridden by `mini.bracketed`)
-nmap(']e', '<Cmd>normal! ]c<CR>', 'Diff change forword')
 nmap('[e', '<Cmd>normal! [c<CR>', 'Diff change backword')
+nmap(']e', '<Cmd>normal! ]c<CR>', 'Diff change forword')
+
+-- Jump to previous/next multicursor (replaces built-in `[C`/`]C` overridden by `mini.bracketed`)
+nmap('[E', '<Cmd>normal! [C<CR>', 'Multicursor backword')
+nmap(']E', '<Cmd>normal! ]C<CR>', 'Multicursor forword')
 
 -- Many general mappings are created by 'mini.basics'. See 'plugin/30_mini.lua'
 
@@ -130,6 +134,7 @@ nmap_leader('eo', edit_plugin_file('10_options.lua'),       'Options config')
 nmap_leader('ep', edit_plugin_file('40_plugins.lua'),       'Plugins config')
 nmap_leader('eq', explore_quickfix,                         'Quickfix list')
 nmap_leader('eQ', explore_locations,                        'Location list')
+nmap_leader('ev', edit_plugin_file('90_neovide.lua'),       'Neovide config')
 
 -- f is for 'Fuzzy Find'. Common usage:
 -- - `<Leader>ff` - find files; for best performance requires `ripgrep`
@@ -220,10 +225,15 @@ nmap_leader('mt', '<Cmd>lua MiniMap.toggle()<CR>',       'Toggle')
 
 -- o is for 'Other'. Common usage:
 -- - `<Leader>oz` - toggle between "zoomed" and regular view of current buffer
-nmap_leader('oq', '<Cmd>confirm qall<CR>', 'Quit neovim')
+local clear_multicursors = function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+end
+
+nmap_leader('oc', clear_multicursors,                      'Clear Multicursors')
+nmap_leader('oq', '<Cmd>confirm qall<CR>',                 'Quit Neovim')
 nmap_leader('or', '<Cmd>lua MiniMisc.resize_window()<CR>', 'Resize to default width')
 nmap_leader('ot', '<Cmd>lua MiniTrailspace.trim()<CR>',    'Trim trailspace')
-nmap_leader('ou', '<Cmd>lua vim.pack.update()<CR>',        'Update all packages')
+nmap_leader('ou', '<Cmd>packupdate<CR>',                   'Update all packages')
 nmap_leader('oz', '<Cmd>lua MiniMisc.zoom()<CR>',          'Zoom toggle')
 
 -- s is for 'Session'. Common usage:

@@ -23,6 +23,17 @@ return {
     Lua = {
       -- Define runtime properties. Use 'LuaJIT', as it is built into Neovim.
       runtime = { version = 'LuaJIT', path = vim.split(package.path, ';') },
+      diagnostics = {
+        globals = {
+          'MiniIcons',
+          'MiniCompletion',
+          'MiniFiles',
+          'MiniMisc',
+          'MiniExtra',
+          'MiniKeymap',
+          'MiniVisits',
+        },
+      },
       workspace = {
         -- Don't analyze code from submodules
         ignoreSubmodules = true,
